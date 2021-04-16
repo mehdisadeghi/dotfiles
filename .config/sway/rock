@@ -1,0 +1,3 @@
+set $menu bemenu-run
+set $term termite
+
