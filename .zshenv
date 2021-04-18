@@ -9,6 +9,7 @@ export PATH=$HOME/.local/bin:$PATH
 
 # Other bin directories
 export PATH=$HOME/.local/bin/`hostname`:$PATH
+export PATH=$HOME/.local/bin/`uname -m`:$PATH
 export PATH=$HOME/.cargo/bin:$PATH
 export PATH=$HOME/.yarn/bin:$PATH
 
