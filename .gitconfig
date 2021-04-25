@@ -1,0 +1,17 @@
+[user]
+	name = Mehdi Sadeghi
+	email = mehdi@mehdix.org
+[core]
+	editor = vim
+	autocrlf = input
+[alias]
+# To change history see git-filter-repo and mailmap
+[pull]
+	rebase = true
+[sendemail]
+#	smtpServer = mail.example.org
+#	smtpUser = user@example.org
+#	smtpEncryption = tls
+#	smtpPass = <pass> # or use pass-git-helper
+#	smtpServerPort = 587
+
