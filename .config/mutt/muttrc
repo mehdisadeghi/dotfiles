@@ -1,0 +1,17 @@
+# Read imap_pass
+source ~/.config/mutt/secret
+
+# IMAP
+set spoolfile	= imaps://mail.mehdix.org/
+set imap_user	= mehdi@mehdix.org
+
+# SMTP
+set record	= +Sent
+set from	= mehdi@mehdix.org
+set realname	= "Mehdi Sadeghi"
+set smtp_pass	= $imap_pass
+set smtp_url	= smtp://$imap_user@mehdix.org:587/
+
+# Mailing Lists
+lists sr.ht-discuss
+set reply_to 	= "ask-yes"
