@@ -1,3 +1,2 @@
-set $menu bemenu-run
-set $term termite
+bindsym --to-code --no-warn $mod+Return exec termite
 

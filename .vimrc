@@ -1,4 +1,5 @@
 set nocompatible              " required
+set tabstop=4
 filetype off                  " required
 
 " set the runtime path to include Vundle and initialize
