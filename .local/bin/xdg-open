@@ -7,6 +7,9 @@ case "${1%%:*}" in
 	mailto)
 		exec aerc "$1"
 		;;
+	gemini)
+		exec amfora "$1"
+		;;
 	*)
 		exec /usr/bin/xdg-open "$@"
 		;;
