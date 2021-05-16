@@ -65,3 +65,5 @@ fi
 # mv .git .githome
 alias githome='git --git-dir ~/.githome --work-tree ~'
 
+
+[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
