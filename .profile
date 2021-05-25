@@ -4,8 +4,8 @@ export LC_TIME=de_DE.UTF-8
 export EDITOR=vim
 export TERM=xterm
 export HISTSIZE=65535
-# autojump needs this
-export PROMPT_COMMAND="history -a"
+export HISTCONTROL=erasedups
+export PROMPT_COMMAND="history -a;history -n"
 
 export PATH=$HOME/.local/bin:$PATH
 export PATH=$HOME/.local/bin/`hostname`:$PATH
@@ -18,6 +18,7 @@ export CFLAGS="-O2 -pipe -march=native"
 export CXXFLAGS="${CFLAGS}"
 # Sway compatiblity https://github.com/swaywm/sway/issues/595
 export _JAVA_AWT_WM_NONREPARENTING=1
+export GDK_BACKEND=wayland
 
-[ $SHELL = "/bin/bash" ] && [ -f ~/.bashrc ] && . ~/.bashrc
 [ -e .config/$(hostname).profile ] && . .config/$(hostname).profile
+[ $SHELL = "/bin/bash" ] && [ -f ~/.bashrc ] && . ~/.bashrc
