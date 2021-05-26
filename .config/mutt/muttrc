@@ -15,3 +15,5 @@ set smtp_url	= smtp://$imap_user@mehdix.org:587/
 # Mailing Lists
 lists sr.ht-discuss
 set reply_to 	= "ask-yes"
+
+source ~/.config/mutt/`hostname`
