@@ -1,5 +1,6 @@
 # Key bindings, up/down arrow searches through history
-"\e[A": history-subscring-search-backward
-"\e[B": history-subscring-search-forward
-"\eOA": history-subscring-search-backward
-"\eOB": history-subscring-search-forward
+"\e[A": history-substring-search-backward
+"\e[B": history-substring-search-forward
+
+"\C-p": history-substring-search-backward
+"\C-n": history-substring-search-backward
