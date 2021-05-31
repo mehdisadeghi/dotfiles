@@ -3,4 +3,4 @@
 "\e[B": history-substring-search-forward
 
 "\C-p": history-substring-search-backward
-"\C-n": history-substring-search-backward
+"\C-n": history-substring-search-forward
