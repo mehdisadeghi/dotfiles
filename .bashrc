@@ -1,7 +1,7 @@
 [ -n "$ENV" ] && . "$ENV" || [ -e ~/.env ] && . ~/.env
 
 # Prompt for Bash
-export PS1="\[\033[1;33m\]\u@\h:\W\$ \[\033[0m\]"
+export PS1='\[\033[1;33m\]$(prompt)\[\033[0m\]'
 
 # Verify before running history command
 shopt -s histverify
@@ -29,3 +29,8 @@ _direnv_hook() {
 if ! [[ "${PROMPT_COMMAND:-}" =~ _direnv_hook ]]; then
   PROMPT_COMMAND="_direnv_hook${PROMPT_COMMAND:+;$PROMPT_COMMAND}"
 fi
+
+alias gl='git pull'
+alias gcm='git checkout master'
+alias gco='git checkout'
+alias gst='git status'
