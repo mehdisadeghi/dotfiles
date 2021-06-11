@@ -17,6 +17,7 @@ complete -D -F _completion_loader -o bashdefault -o default
 # Load if available
 [ -f ~/.fzf.bash ] && . ~/.fzf.bash
 [ -f ~/.config/broot/launcher/bash/br ] && . ~/.config/broot/launcher/bash/br
+[ -f ~/.local/src/z.sh ] && . ~/.local/src/z.sh
 
 # direnv hook
 _direnv_hook() {
