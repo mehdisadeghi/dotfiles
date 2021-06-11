@@ -4,11 +4,11 @@ set $down j
 set $up k
 set $right l
 set $mod Mod4
-set $term alacritty -e bash --login
+set $term alacritty
 
 # Note: pass the final command to swaymsg so that the resulting window can be opened
 # on the original workspace that the command was run on.
-set $menu bemenu-run | xargs swaymsg exec --
+set $menu dmenu_path | dmenu | xargs swaymsg exec --
 
 ### Output configuration
 #
@@ -237,7 +237,10 @@ bar {
 }
 
 bar {
-	status_command i3status
+	# i3status does not allow running arbitrary processes.
+	# The man page describes the hack below to make it work.
+	#status_command i3status
+	status_command exec ~/.local/bin/any_position_wrapper.sh
 }
 
 # Load machine specific configuration

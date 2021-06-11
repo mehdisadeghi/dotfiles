@@ -20,7 +20,8 @@ order += "wireless _first_"
 order += "battery 0"
 order += "volume master"
 order += "load"
-order += "tztime local"
+#order += "tztime local"
+order += "tztime holder__jdate"
 order += "tztime tehran"
 
 wireless _first_ {
@@ -45,15 +46,19 @@ tztime local {
 	format = "%Y-%m-%d %H:%M:%S"
 }
 
-tztime tehran {
-	format = "Teh:%H:%M"
-	timezone = "Asia/Tehran"
-}
-
 load {
 	format = "%1min"
 }
 
 disk "/" {
 	format = "%avail"
+}
+
+tztime holder__jdate {
+       format = "holder__jdate"
+}
+
+tztime tehran {
+	format = "Teh %H:%M"
+	timezone = "Asia/Tehran"
 }
