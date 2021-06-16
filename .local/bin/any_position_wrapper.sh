@@ -42,7 +42,7 @@ function remove_holder {
 }
 
 function irdate {
-  local json="{ \"full_text\": \"$(jdate '+%h %m %b %Y')\", \"color\": \"#00FF00\" }"
+  local json="{ \"full_text\": \"$(jdate '+%h %d %b %Y')\", \"color\": \"#00FF00\" }"
   json_array=$(update_holder holder__jdate "$json")
 }
 
