@@ -2,6 +2,10 @@
 
 # Prompt for Bash
 export PS1='\[\033[1;33m\]$(prompt)\[\033[0m\]'
+export HISTCONTROL=ignoredups
+export HISTIGNORE="gst:gl"
+export HISTTIMEFORMAT="%F %R:%S "
+export PROMPT_COMMAND="history -a;history -n"
 
 # Verify before running history command
 shopt -s histverify

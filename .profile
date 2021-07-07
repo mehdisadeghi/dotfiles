@@ -4,8 +4,6 @@ export LC_TIME=de_DE.UTF-8
 export EDITOR=vim
 export TERM=xterm
 export HISTSIZE=65535
-export HISTCONTROL=ignoreboth
-export PROMPT_COMMAND="history -a;history -n"
 
 export PATH=$HOME/.local/bin:$PATH
 export PATH=$HOME/.local/bin/`hostname`:$PATH
