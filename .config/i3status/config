@@ -23,6 +23,7 @@ order += "load"
 #order += "tztime local"
 order += "tztime holder__jdate"
 order += "tztime tehran"
+order += "tztime vancouver"
 
 wireless _first_ {
 	format_up = "W: (%quality at %essid) %ip"
@@ -61,4 +62,9 @@ tztime holder__jdate {
 tztime tehran {
 	format = "Teh %H:%M"
 	timezone = "Asia/Tehran"
+}
+
+tztime vancouver {
+	format = "Van %H:%M"
+	timezone = "America/Vancouver"
 }
