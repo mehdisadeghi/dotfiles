@@ -1,7 +1,7 @@
 # .bashrc
 [ $0 != sh ] && [ -n "${ENV:=$HOME/.env}" ] && . "$ENV"
 
-PS1='\[\033[1;33m\]$(prompt)\[\033[0m\]'
+PS1='\[\033[1;33m\]$($HOME/.local/bin/prompt)\[\033[0m\]'
 HISTCONTROL=ignoreboth:erasedups
 HISTIGNORE="gst"
 # see man strftime
