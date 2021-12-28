@@ -11,6 +11,9 @@ HISTTIMEFORMAT="%F "
 PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND$'\n'}history -a; history -c; history -r;"
 #shopt -s histappend
 
+# Enable recursive search including hidden subs
+shopt -s globstar dotglob
+
 # See Bash manual
 _completion_loader()
 {
