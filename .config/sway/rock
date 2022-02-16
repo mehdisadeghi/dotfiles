@@ -1,2 +1,2 @@
-bindsym --to-code --no-warn $mod+Return exec termite
+bindsym --to-code --no-warn $mod+Return exec foot
 
