@@ -39,8 +39,8 @@ ethernet _first_ {
 battery 0 {
 	format = "%status %percentage %remaining %emptytime"
 	#path = "/sys/class/power_supply/rk-bat/uevent"
-	#path = "/sys/class/power_supply/cw2015-battery/uevent"
-	path = "/sys/class/power_supply/BAT0/uevent"
+	path = "/sys/class/power_supply/cw2015-battery/uevent"
+	#path = "/sys/class/power_supply/BAT0/uevent"
 }
 
 tztime local {

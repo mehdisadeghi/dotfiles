@@ -1,3 +1,4 @@
+echo .bashrc begin
 # .bashrc
 [ $0 != sh ] && [ -n "${ENV:=$HOME/.env}" ] && . "$ENV"
 
@@ -27,16 +28,4 @@ complete -D -F _completion_loader -o bashdefault -o default
 [ -f ~/.config/broot/launcher/bash/br ] && . ~/.config/broot/launcher/bash/br
 [ -f ~/.local/src/z.sh ] && . ~/.local/src/z.sh
 
-# direnv hook
-_direnv_hook() {
-  local previous_exit_status=$?;
-  trap -- '' SIGINT;
-  eval "$("/usr/bin/direnv" export bash)";
-  trap - SIGINT;
-  return $previous_exit_status;
-};
-
-if ! [[ "${PROMPT_COMMAND:-}" =~ _direnv_hook ]]; then
-  PROMPT_COMMAND="_direnv_hook${PROMPT_COMMAND:+;$PROMPT_COMMAND}"
-fi
-
+echo .bashrc end
