@@ -14,7 +14,8 @@ export CXXFLAGS="${CFLAGS}"
 export _JAVA_AWT_WM_NONREPARENTING=1
 export GDK_BACKEND=wayland
 
-[ -e .config/$(hostname).profile ] && . .config/$(hostname).profile
-[ $0 != sh ] && [ -n $BASH_VERSION ] && shopt login_shell 2>&1 > /dev/null && [ -f ~/.bashrc ] && . ~/.bashrc
+HOSTNAME=$(cat /proc/sys/kernel/hostname)
+[ -e .config/$HOSTNAME.profile ] && . .config/$HOSTNAME.profile
+[ $0 != sh ] && [ -n "$BASH_VERSION" ] && shopt login_shell 2>&1 > /dev/null && [ -f ~/.bashrc ] && . ~/.bashrc
 
 echo .profile end

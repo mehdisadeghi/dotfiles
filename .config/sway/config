@@ -4,11 +4,11 @@ set $down j
 set $up k
 set $right l
 set $mod Mod4
-set $term foot-extra
+set $term foot
 
 # Note: pass the final command to swaymsg so that the resulting window can be opened
 # on the original workspace that the command was run on.
-set $menu dmenu_path | dmenu | xargs swaymsg exec --
+set $menu dmenu_path | dmenu -fn 'SourceCodePro' | xargs swaymsg exec --
 
 ### Output configuration
 #
