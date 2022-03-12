@@ -1,7 +1,7 @@
 IMAPAccount main
 Host mail.mehdix.org
 User mehdi@mehdix.org
-PassCmd "pass mail/mx"
+PassCmd "pass Email/mail.mehdix.org"
 SSLType IMAPS
 AuthMechs LOGIN
 

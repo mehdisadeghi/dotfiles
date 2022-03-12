@@ -17,9 +17,6 @@ nnoremap <C-H> <C-W><C-H>
 set exrc
 set secure
 
-
-:source /home/rock/.vim/right_align.vim
-
 set arabicshape!
 let g:RightAlign_RightBorder = 80
 imap <silent> <C-b>    <Plug>RightAlign
