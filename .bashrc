@@ -1,17 +1,21 @@
-echo .bashrc begin
 # .bashrc
+echo .bashrc begin
+
+# Load ENV file (shared with POSIX shell)
 [ $0 != sh ] && [ -n "${ENV:=$HOME/.env}" ] && . "$ENV"
 
 PS1='\[\033[1;33m\]$($HOME/.local/bin/prompt)\[\033[0m\]'
-HISTCONTROL=ignoreboth:erasedups
+
+# Bash history config
+HISTSIZE=65535
+HISTFILE=$HOME/.bash_history
+HISTCONTROL=ignoreboth
 HISTIGNORE="gst"
 # see man strftime
 HISTTIMEFORMAT="%F "
-
 # Uncomment this line and remove `histappend' to enable shared history.
 PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND$'\n'}history -a; history -c; history -r;"
 #shopt -s histappend
-
 # Enable recursive search including hidden subs
 shopt -s globstar dotglob
 
@@ -27,5 +31,17 @@ complete -D -F _completion_loader -o bashdefault -o default
 [ -f ~/.fzf.bash ] && . ~/.fzf.bash
 [ -f ~/.config/broot/launcher/bash/br ] && . ~/.config/broot/launcher/bash/br
 [ -f ~/.local/src/z.sh ] && . ~/.local/src/z.sh
+
+# direnv
+_direnv_hook() {
+  local previous_exit_status=$?;
+  trap -- '' SIGINT;
+  eval "$("/usr/bin/direnv" export bash)";
+  trap - SIGINT;
+  return $previous_exit_status;
+};
+if ! [[ "${PROMPT_COMMAND:-}" =~ _direnv_hook ]]; then
+  PROMPT_COMMAND="_direnv_hook${PROMPT_COMMAND:+;$PROMPT_COMMAND}"
+fi
 
 echo .bashrc end
