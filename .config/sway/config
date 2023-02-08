@@ -236,7 +236,7 @@ bar {
 
 	# When the status_command prints a new line to stdout, swaybar updates.
 	# The default just shows the current date and time.
-	status_command while date +'%A W%V %Y-%m-%d %l:%M:%S %p'; do sleep 1; done
+	status_command while echo $USER@$(hostname) $(date +'%A W%V %Y-%m-%d %l:%M:%S %p'); do sleep 1; done
 
 	colors {
 		statusline #ffffff
@@ -257,3 +257,4 @@ exec ~/.config/sway/xdpw
 
 # Load machine specific configuration
 include ~/.config/sway/`hostname`
+

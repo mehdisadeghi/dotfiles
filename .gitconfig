@@ -15,3 +15,5 @@
 #	smtpPass = <pass> # or use pass-git-helper
 #	smtpServerPort = 587
 
+[credential]
+	helper = store
