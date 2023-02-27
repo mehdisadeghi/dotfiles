@@ -252,9 +252,9 @@ bar {
 	status_command exec ~/.local/bin/any_position_wrapper.sh
 }
 
-# Prepare for xdg-desktop-portal-wlr
-exec ~/.config/sway/xdpw
-
 # Load machine specific configuration
 include ~/.config/sway/`hostname`
+
+# Prepare for xdg-desktop-portal-wlr
+exec ~/.config/sway/xdpw
 
