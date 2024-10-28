@@ -12,7 +12,9 @@ general {
 	interval = 5
 }
 
-order += "cpu_temperature 0"
+order += "tztime holder__vpn"
+#order += "cpu_temperature 0"
+order += "tztime holder__temp"
 order += "ethernet _first_"
 order += "wireless _first_"
 order += "ipv6"
@@ -21,10 +23,20 @@ order += "memory"
 order += "load"
 order += "volume master"
 #order += "tztime local"
+# We use ~/.local/bin/any_position_wrapper.sh as a wrapper which
+# will fill these custom placeholders
 order += "tztime holder__jdate"
 order += "tztime tehran"
 order += "tztime vancouver"
 order += "battery 0"
+
+tztime holder__vpn {
+	format = "holder__vpn"
+}
+
+tztime holder__temp {
+	format = "holder__temp"
+}
 
 cpu_temperature 0 {
 	format = "CPU T: %degrees °C"

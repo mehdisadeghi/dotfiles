@@ -23,3 +23,5 @@ imap <silent> <C-b>    <Plug>RightAlign
 nmap <silent> <C-k>b    :RightAlign<CR>
 vmap <silent> <C-k>b    :RightAlign<CR>
 
+" Copy to system clipboard on Wayland
+xnoremap <silent> <C-p> :w !wl-copy<CR><CR>
