@@ -5,8 +5,10 @@ else
 	export ZSH="/usr/share/oh-my-zsh"
 fi
 
+test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
+
 # simple, arrow, edvardm, random 
-ZSH_THEME=simple
+ZSH_THEME=arrow
 
 # Uncomment the following line to use case-sensitive completion.
 CASE_SENSITIVE="false"
@@ -23,7 +25,7 @@ source $ZSH/oh-my-zsh.sh
 
 # Add direnv hook
 _direnv_hook() {
-  eval "$("/usr/bin/direnv" export zsh)";
+  eval "$("direnv" export zsh)";
 }
 typeset -ag precmd_functions;
 if [[ -z ${precmd_functions[(r)_direnv_hook]} ]]; then
@@ -67,3 +69,31 @@ alias githome='git --git-dir ~/.githome --work-tree ~'
 
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+
+export PATH="/opt/homebrew/opt/php@8.2/bin:$PATH"
+
+# Save each command immediately after execution
+setopt INC_APPEND_HISTORY
+
+# Share history between all sessions
+setopt SHARE_HISTORY
+
+# Don't store duplicate entries
+setopt HIST_IGNORE_ALL_DUPS
+
+# Remove leading/trailing spaces before saving
+setopt HIST_REDUCE_BLANKS
+
+# Append to the history file rather than overwrite it
+setopt APPEND_HISTORY
+
+
+grep alias ~/.env | source /dev/stdin
+[ -f ~/.cargo/env ] && . "$HOME/.cargo/env"
+
+# The following lines have been added by Docker Desktop to enable Docker CLI completions.
+fpath=(/Users/t14s/.docker/completions $fpath)
+autoload -Uz compinit
+compinit
+# End of Docker CLI completions
+

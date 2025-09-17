@@ -1,6 +1,7 @@
 # .profile
 source /etc/profile
 
+export PATH=/opt/local/bin:$PATH
 export TERM=xterm-256color
 export ENV=~/.env
 export LANG=en_GB.UTF-8
@@ -18,7 +19,7 @@ export CXXFLAGS="${CFLAGS}"
 # Sway compatiblity https://github.com/swaywm/sway/issues/595
 export _JAVA_AWT_WM_NONREPARENTING=1
 
-HOSTNAME=$(cat /proc/sys/kernel/hostname)
+HOSTNAME=$(hostname)
 [ -e .config/$HOSTNAME.profile ] && . .config/$HOSTNAME.profile
 
 # Load .bashrc in login shells for bash

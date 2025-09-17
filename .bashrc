@@ -46,7 +46,7 @@ complete -D -F _completion_loader -o bashdefault -o default
 _direnv_hook() {
   local previous_exit_status=$?;
   trap -- '' SIGINT;
-  eval "$("/usr/bin/direnv" export bash)";
+  eval "$("direnv" export bash)";
   trap - SIGINT;
   return $previous_exit_status;
 };
