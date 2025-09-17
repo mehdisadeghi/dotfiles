@@ -8,10 +8,11 @@ cp ~/.bash_history $BACKUPS/$(date +%s)
 # Load ENV file (shared with POSIX shell)
 [ $0 != sh ] && [ -n "${ENV:=$HOME/.env}" ] && . "$ENV"
 
+COL=$(($(echo $HOSTNAME | fold -w 1 | sum | awk '{print $1}') % 256))
 COLOR="\[$(tput setaf 3)\]" # yellow
 RESET="\[$(tput sgr0)\]"
 
-PS1='\[$(tput setaf 3)\]$($HOME/.local/bin/prompt)\[$(tput sgr0)\]'
+PS1='\[$(tput setaf $COL)\]$($HOME/.local/bin/prompt)\[$(tput sgr0)\]'
 
 # Warn if .bash_profile exists (since it will prevent loading .profile)
 [[ -f ~/.bash_profile ]] && echo WARN: .bash_profile exists
@@ -19,7 +20,7 @@ PS1='\[$(tput setaf 3)\]$($HOME/.local/bin/prompt)\[$(tput sgr0)\]'
 # Bash history config
 HISTSIZE=65535
 HISTFILE=$HOME/.bash_history
-HISTCONTROL=ignoreboth
+HISTCONTROL=ignoreboth:erasedups
 HISTIGNORE="gst"
 # see man strftime
 HISTTIMEFORMAT="%F "
@@ -53,3 +54,8 @@ _direnv_hook() {
 if ! [[ "${PROMPT_COMMAND:-}" =~ _direnv_hook ]]; then
   PROMPT_COMMAND="_direnv_hook${PROMPT_COMMAND:+;$PROMPT_COMMAND}"
 fi
+
+HOSTBASHRC=~/.bashrc.$(hostname -s)
+test -e "$HOSTBASHRC" && source $HOSTBASHRC
+test -x "$(which fastfetch)"  && fastfetch
+

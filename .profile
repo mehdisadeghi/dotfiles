@@ -19,7 +19,7 @@ export CXXFLAGS="${CFLAGS}"
 # Sway compatiblity https://github.com/swaywm/sway/issues/595
 export _JAVA_AWT_WM_NONREPARENTING=1
 
-HOSTNAME=$(hostname)
+HOSTNAME=$(hostname -s)
 [ -e .config/$HOSTNAME.profile ] && . .config/$HOSTNAME.profile
 
 # Load .bashrc in login shells for bash
