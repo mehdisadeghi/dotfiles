@@ -1,21 +1,35 @@
 # .bashrc
+echo .bashrc
+
+# Note
+# Read the INVOCATION section of the bash manual to understand
+# how bash loads this file specially when run over ssh.
+# Uncomment to ignore the rest over ssh
+#case $- in
+#    *i*) ;;
+#      *) return;;
+#esac
 
 # Make a history backup since history is lost sometimes
 BACKUPS=~/Backups/$(date +%Y)/bash_hist/
-[[ ! -d $BACKUPS ]] && mkdir -p $BACKUPS
-cp ~/.bash_history $BACKUPS/$(date +%s)
+[ ! -d $BACKUPS ] && mkdir -p $BACKUPS
+cp ~/.bash_history $BACKUPS/$(date +%Y%m%d)
 
-# Load ENV file (shared with POSIX shell)
-[ $0 != sh ] && [ -n "${ENV:=$HOME/.env}" ] && . "$ENV"
+# ENV file is shared with POSIX shell & co.
+[ -f "$ENV" ] && . "$ENV"
 
-COL=$(($(echo $HOSTNAME | fold -w 1 | sum | awk '{print $1}') % 256))
-COLOR="\[$(tput setaf 3)\]" # yellow
-RESET="\[$(tput sgr0)\]"
+if command -v fold >/dev/null && command -v sum >/dev/null; then
+	COL=$(($(echo $(hostname -s) | fold -w 1 | sum | awk '{print $1}') % 256))
+else
+	COL=$(($(echo $(hostname -s) | wc -c) % 256))
+fi
+if command -v tput >/dev/null && tput setaf 1 >/dev/null 2>&1; then
+	PS1='\[$(tput setaf $COL)\]$($HOME/.local/bin/prompt)\[$(tput sgr0)\]'
+else
+	PS1='$($HOME/.local/bin/prompt)'
+fi
 
-PS1='\[$(tput setaf $COL)\]$($HOME/.local/bin/prompt)\[$(tput sgr0)\]'
-
-# Warn if .bash_profile exists (since it will prevent loading .profile)
-[[ -f ~/.bash_profile ]] && echo WARN: .bash_profile exists
+[ -f ~/.bash_profile ] && echo WARN: .bash_profile exists
 
 # Bash history config
 HISTSIZE=65535
@@ -43,7 +57,6 @@ complete -D -F _completion_loader -o bashdefault -o default
 [ -f ~/.config/broot/launcher/bash/br ] && . ~/.config/broot/launcher/bash/br
 [ -f ~/.local/src/z.sh ] && . ~/.local/src/z.sh
 
-# direnv
 _direnv_hook() {
   local previous_exit_status=$?;
   trap -- '' SIGINT;
@@ -57,5 +70,4 @@ fi
 
 HOSTBASHRC=~/.bashrc.$(hostname -s)
 test -e "$HOSTBASHRC" && source $HOSTBASHRC
-test -x "$(which fastfetch)"  && fastfetch
-
+# test -x "$(which fastfetch)"  && fastfetch

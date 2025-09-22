@@ -1,8 +1,8 @@
 #!/bin/sh
-BRANCH=$(git branch --show-current 2>/dev/null)
+BRANCH=$(git symbolic-ref --short HEAD 2>/dev/null || git branch --show-current 2>/dev/null)
 BRANCH=$(test -n "$BRANCH" && echo "($BRANCH)")
-HIST_COUNT=$(grep -v '^#' ~/.bash_history | wc -l | awk '{print $1}')
-PROMPT="$USER@$(hostname)[$HIST_COUNT]:$( test "$PWD" = $HOME && echo '~' || echo "$PWD")$BRANCH"
+HIST_COUNT=$(grep -v '^#' "${HISTFILE:-~/.bash_history}" 2>/dev/null | wc -l | awk '{print $1}')
+PROMPT="$USER@$(hostname -s)[$HIST_COUNT]:$( test "$PWD" = $HOME && echo '~' || echo "$PWD")$BRANCH"
 case $(id -u) in
 0) printf "$PROMPT\\n# " ;;
 *) printf "$PROMPT\\n$ " ;;
