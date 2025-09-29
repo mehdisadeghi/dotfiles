@@ -1,12 +1,14 @@
-# .profile
-echo .profile
-. /etc/profile
+[ -n "$BASH_VERSION" -a -f ~/.bash_profile ] && echo WARN: .bash_profile exists
 
 export ENV=~/.env
 export LANG=C.UTF-8
 export LC_TIME=C
 export EDITOR=vim
 export BROWSER=w3m
+
+export HOSTNAME=${HOSTNAME:-$(hostname -s)}
+export PLATFORM=$(uname | tr '[:upper:]' '[:lower:]')
+export ARCH=$(uname -m)
 
 CPUS=$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 1)
 export MAKEFLAGS=-j$CPUS
@@ -15,15 +17,17 @@ export CXXFLAGS="$CFLAGS"
 
 export GOPATH=~/.local/share/go
 export VOLTA_HOME=~/.volta
-HOSTNAME=$(hostname -s)
 
+# The order is deliberate
 PATH=/opt/local/bin:$PATH
-PATH=$VOLTA_HOME/bin:$PATH
-PATH=$GOPATH/bin:$PATH
+PATH="/opt/local/sbin:$PATH"
 PATH=~/.cargo/bin:$PATH
+PATH=$GOPATH/bin:$PATH
+PATH=$VOLTA_HOME/bin:$PATH
 PATH=~/.local/bin:$PATH
+PATH=~/.local/bin/$ARCH:$PATH
+PATH=~/.local/bin/$PLATFORM:$PATH
 PATH=~/.local/bin/$HOSTNAME:$PATH
-PATH=~/.local/bin/$(uname -m):$PATH
 export PATH
 
 # Try wayland for GTK apps first, allow x11 fallback
@@ -38,10 +42,10 @@ export _JAVA_AWT_WM_NONREPARENTING=1
 #export PYTHON_KEYRING_BACKEND=keyring.backends.null.Keyring
 #export PYTHON_KEYRING_BACKEND=keyring.backends.kwallet.DBusKeyring
 
-[ -f /tmp/ssh-agent-$USER ] && ssh-agent >/tmp/ssh-agent-$USER
-. /tmp/ssh-agent-$USER >/dev/null
+[ -f ~/.cargo/env ] && . ~/.cargo/env
+[ -f ~/.nix-profile/etc/profile.d/nix.sh ] && . ~/.nix-profile/etc/profile.d/nix.sh
 
-HOSTNAME=${HOSTNAME:-$(hostname -s)}
+[ -f ~/.profile.$ARCH ] && . ~/.profile.$ARCH
+[ -f ~/.profile.$PLATFORM ] && . ~/.profile.$PLATFORM
 [ -f ~/.profile.$HOSTNAME ] && . ~/.profile.$HOSTNAME
-#[ -f ~/.nix-profile/etc/profile.d/nix.sh ] && . ~/.nix-profile/etc/profile.d/nix.sh
-[ -n "$BASH_VERSION" ] && . ~.bashrc
+[ -n "$BASH_VERSION" ] && . ~/.bashrc

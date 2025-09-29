@@ -1,9 +1,27 @@
 #!/bin/sh
-BRANCH=$(git symbolic-ref --short HEAD 2>/dev/null || git branch --show-current 2>/dev/null)
-BRANCH=$(test -n "$BRANCH" && echo "($BRANCH)")
-HIST_COUNT=$(grep -v '^#' "${HISTFILE:-~/.bash_history}" 2>/dev/null | wc -l | awk '{print $1}')
-PROMPT="$USER@$(hostname -s)[$HIST_COUNT]:$( test "$PWD" = $HOME && echo '~' || echo "$PWD")$BRANCH"
+set -o errexit
+
+BRANCH=$(git symbolic-ref --short HEAD 2>/dev/null || git branch --show-current 2>/dev/null || true)
+BRANCH=$(test -n "$BRANCH" && echo "($BRANCH)" || true)
+
+case "$1" in
+bash)
+	SHELL_CHAR='$'
+	HISTFILE=${HISTFILE:-$HOME/.bash_history}
+	;;
+zsh)
+	SHELL_CHAR='%%'
+	HISTFILE=${HISTFILE:-$HOME/.zsh_history}
+	;;
+*)
+	SHELL_CHAR='>'
+	HISTFILE=${HISTFILE:-$HOME/.history}
+	;;
+esac
+
+HIST_COUNT=$(grep -v '^#' "$HISTFILE" | wc -l | awk '{print $1}')
+PROMPT="$USER@$HOSTNAME[$HIST_COUNT]:$( test $PWD = $HOME && echo '~' || echo $PWD)$BRANCH"
 case $(id -u) in
 0) printf "$PROMPT\\n# " ;;
-*) printf "$PROMPT\\n$ " ;;
+*) printf '%s\n%s ' "$PROMPT" "$SHELL_CHAR" ;;
 esac

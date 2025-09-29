@@ -1,0 +1,4 @@
+_completion_loader () {
+	. "/opt/homebrew/share/bash-completion/completions/$1" >/dev/null 2>&1 && return 124
+	. "/opt/local/share/bash-completion/completions/$1" >/dev/null 2>&1 && return 124
+}

@@ -1,44 +1,31 @@
-# .zshrc
-echo .zshrc
+[ -f ~/.env ] && . ~/.env
 
+COL=$(($(echo zsh$HOSTNAME | fold -w 1 | sum | awk '{print $1}') % 7 + 1))
+# Must be single-quoted, otherwise won't be evaluated per-prompt
+PROMPT='%F{$COL}$($HOME/.local/bin/prompt zsh)%f'
+
+# See https://zsh.sourceforge.io/Doc/Release/Options.html#Options
 setopt INC_APPEND_HISTORY
 setopt SHARE_HISTORY
 setopt HIST_IGNORE_ALL_DUPS
 setopt HIST_REDUCE_BLANKS
 setopt APPEND_HISTORY
+setopt PROMPT_SUBST
 
-ZSH=$HOME/.oh-my-zsh
-ZSH_THEME=arrow # simple, arrow, edvardm, random
-CASE_SENSITIVE="false"
-# HYPHEN_INSENSITIVE="true"
-DISABLE_AUTO_UPDATE="true"
-plugins=(git autojump history-substring-search)# timer gem rust cargo)
-. $ZSH/oh-my-zsh.sh
+bindkey -v
 
-# Add X.org keyboard mapping (of no use on Wayland)
-#setxkbmap \
-#  -layout de,ir \
-#  -variant nodeadkeys,pes_keypad \
-#  -option '' \
-#  -option 'grp:alt_shift_toggle' \
-#  -option 'shift:both_shiftlock' \
-#  -option 'lv3:caps_switch' \
-#  -option 'terminate:ctrl_alt_bkspc' \
-#  -option 'eurosign:e'
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey '^P' up-line-or-beginning-search
+bindkey '^N' down-line-or-beginning-search
 
-export PATH="/opt/homebrew/opt/php@8.2/bin:$PATH"
-
-grep alias ~/.env | . /dev/stdin
-[ -f ~/.cargo/env ] && . ~/.cargo/env
 [ -f ~/.fzf.zsh ] && . ~/.fzf.zsh
-[ -f ~/.iterm2_shell_integration.zsh ] && . ~/.iterm2_shell_integration.zsh
+[ -f ~/.zshrc.$ARCH ] && . ~/.zshrc.$ARCH
+[ -f ~/.zshrc.$PLATFORM ] && . ~/.zshrc.$PLATFORM
+[ -f ~/.zshrc.$HOSTNAME ] && . ~/.zshrc.$HOSTNAME
 
-if [[ -a `which kubectl` ]]; then
-	. <(kubectl completion zsh 2> /dev/null);
-fi
-
-# The following lines have been added by Docker Desktop to enable Docker CLI completions.
-fpath=(~/.docker/completions $fpath)
+# Functions might be extended in above scripts, hence the late calls
+fpath=(~/.zsh/completions ~/.zsh/functions $fpath)
 autoload -Uz compinit
 compinit
-# End of Docker CLI completions

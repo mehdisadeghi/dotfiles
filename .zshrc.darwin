@@ -1,0 +1,4 @@
+[ -f ~/.iterm2_shell_integration.zsh ] && . ~/.iterm2_shell_integration.zsh
+
+fpath=(/opt/homebrew/share/zsh/site-functions $fpath)
+fpath=(/opt/local/share/zsh/site-functions $fpath)
