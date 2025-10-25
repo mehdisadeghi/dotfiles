@@ -59,12 +59,7 @@ exec swayidle -w \
 # See man 7 xkeyboard-config for available options
 input * {
 	xkb_layout "eu,ir,de(nodeadkeys)"
-	xkb_options "lv3:caps_switch,grp:lctrl_lwin_toggle,shift:both_shiftlock,grp_led:scroll"
-}
-
-input "9456:320:Metadot_-_Das_Keyboard_Das_Keyboard" {
-	xkb_layout "de(nodeadkeys),ir"
-	xkb_options "lv3:caps_switch,grp:lctrl_lwin_toggle,shift:both_shiftlock,ctrl:swap_rwin_rctl"
+	xkb_options "lv3:ralt_switch,grp:lalt_lshift_toggle,shift:both_shiftlock,grp_led:scroll,caps:escape"
 }
 
 input type:touchpad {

@@ -1,2 +1,0 @@
-bindsym --to-code --no-warn $mod+Return exec foot
-

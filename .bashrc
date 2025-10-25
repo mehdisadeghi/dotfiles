@@ -20,22 +20,24 @@ cp ~/.bash_history $BACKUPS/$(date +%Y%m%d) 2>/dev/null
 HISTCONTROL=ignoreboth:erasedups
 # see man strftime
 HISTTIMEFORMAT="%F "
+
+# Shell integration for jumping between prompts. See:
+# https://codeberg.org/dnkl/foot/wiki#jumping-between-prompts
+prompt_marker() {
+    printf '\e]133;A\e\\'
+}
+
 # Uncomment this line and remove `histappend' to enable shared history.
-PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND$'\n'}history -a; history -c; history -r;"
+PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND$'\n'}history -a; history -c; history -r;prompt_marker"
 # Enable recursive search including hidden subs
 shopt -s globstar dotglob
 
 _completion_loader () {
 	. "/usr/share/bash-completion/completions/$1" >/dev/null 2>&1 && return 124
 }
-complete -D -F _completion_loader -o bashdefault -o default
 
 [ -f ~/.fzf.bash ] && . ~/.fzf.bash
 [ -f ~/.config/broot/launcher/bash/br ] && . ~/.config/broot/launcher/bash/br
-
-_completion_loader () {
-	. "/usr/share/bash-completion/completions/$1" >/dev/null 2>&1 && return 124
-}
 
 [ -f ~/.bashrc.$ARCH ] && . ~/.bashrc.$ARCH
 [ -f ~/.bashrc.$PLATFORM ] && . ~/.bashrc.$PLATFORM
