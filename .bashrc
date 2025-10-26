@@ -10,7 +10,7 @@
 [ -f "$ENV" ] && . "$ENV"
 COL=$(($(echo bash$HOSTNAME | fold -w 1 | sum | awk '{print $1}') % 7 + 1))
 # Must be single-quoted, otherwise won't be evaluated per-prompt
-PS1='\[$(tput setaf ${COL:-2})\]$($HOME/.local/bin/prompt bash)\[$(tput sgr0)\]'
+PS1='\[$(tput setaf ${COL:-2})\]$(prompt bash ~/.bash_history)\[$(tput sgr0)\]'
 
 # Make a history backup since history is lost sometimes
 BACKUPS=~/Backups/$(date +%Y)/bash_hist/

@@ -1,3 +1,4 @@
+. /etc/profile
 # Warn if .bash_profile exists (since it will prevent loading .profile)
 [ -n "$BASH_VERSION" -a -f ~/.bash_profile ] && echo WARN: .bash_profile exists
 

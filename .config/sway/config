@@ -1,4 +1,4 @@
-### Variables
+# See `man 5 sway` for the manual and examples
 set $left h
 set $down j
 set $up k
@@ -6,9 +6,9 @@ set $right l
 set $mod Mod4
 set $term foot --term xterm-256color
 
-# Note: pass the final command to swaymsg so that the resulting window can be opened
+# pass the final command to swaymsg so that the resulting window can be opened
 # on the original workspace that the command was run on.
-set $menu dmenu_path | dmenu -fn 'SourceCodePro' | xargs swaymsg exec --
+set $menu wmenu-run -l 20 | xargs swaymsg exec --
 
 ### Output configuration
 #
@@ -25,10 +25,6 @@ output * bg /usr/share/backgrounds/sway/Sway_Wallpaper_Blue_1920x1080.png fill
 #
 # Example configuration:
 #
-#exec swayidle -w \
-#	timeout 300 'swaylock -f -c 000000' \
-#	timeout 600 'swaymsg "output * dpms off"' resume 'swaymsg "output * dpms on"' \
-#	before-sleep 'swaylock -f -c 000000'
 # Note: use idlehack to prevent idle when Firefox/Chromium is playing video. See
 # https://wiki.archlinux.org/title/Sway and
 # https://github.com/loops/idlehack
@@ -244,7 +240,7 @@ bar {
 
 	# When the status_command prints a new line to stdout, swaybar updates.
 	# The default just shows the current date and time.
-	status_command while echo $(get-layout.sh) $USER@$(hostname) $(date +'%A W%V %Y-%m-%d %l:%M:%S %p'); do sleep 1; done
+	status_command while echo $(swaymsg -t get_inputs | jq '.[0].xkb_active_layout_name') $USER@$(hostname) $(date -R); do sleep 1; done
 
 	colors {
 		statusline #ffffff
@@ -256,7 +252,6 @@ bar {
 bar {
 	# i3status does not allow running arbitrary processes.
 	# The man page describes the hack below to make it work.
-	#status_command i3status
 	status_command exec ~/.local/bin/any_position_wrapper.sh
 }
 

@@ -22,6 +22,7 @@ source ~/.config/mutt/secret
 # IMAP
 #set spoolfile	= imaps://mail.mehdix.org/
 set imap_user	= mehdi@mehdix.org
+set folder	= imaps://mail.mehdix.org:587/
 
 # SMTP
 set record	= +Sent
@@ -34,4 +35,6 @@ set smtp_url	= smtp://$imap_user@mehdix.org:587/
 lists sr.ht-discuss
 set reply_to 	= "ask-yes"
 
+# When using neomutt will be loaded if exists (see neomuttrc)
+# Mutt will show an error if the file does not exist
 #source ~/.config/mutt/`hostname`

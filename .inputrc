@@ -1,9 +1,7 @@
+# GNU Readline's config
 $include /etc/inputrc
-# Key bindings, up/down arrow searches through history
+
 "\e[A": history-search-backward
 "\e[B": history-search-forward
-"\eOA": history-search-backward
-"\eOB": history-search-forward
-Control-k: kill-whole-line
-Control-p: history-search-backward
-Control-n: history-search-forward
+C-p: history-search-backward
+C-n: history-search-forward

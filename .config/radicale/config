@@ -1,4 +1,0 @@
-[storage]
-type = radicale_storage_decsync
-filesystem_folder = ~/.local/var/lib/radicale/collections
-decsync_dir = ~/.local/share/decsync

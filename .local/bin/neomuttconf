@@ -1,0 +1,3 @@
+#!/bin/sh
+HOSTCONF=~/.config/mutt/`hostname`
+[ -f $HOSTCONF ] && echo $HOSTCONF
