@@ -237,16 +237,7 @@ bindsym $ps4 exec grim -g "$(slurp)" $(xdg-user-dir PICTURES)/Screenshots/ps_$(d
 # Read `man 5 sway-bar` for more information about this section.
 bar {
 	position top
-
-	# When the status_command prints a new line to stdout, swaybar updates.
-	# The default just shows the current date and time.
-	status_command while echo $(swaymsg -t get_inputs | jq '.[0].xkb_active_layout_name') $USER@$(hostname) $(date -R); do sleep 1; done
-
-	colors {
-		statusline #ffffff
-		background #323232
-		inactive_workspace #32323200 #5c5c5c #32323200
-	}
+	status_command exec ~/.local/bin/any_position_wrapper.sh ~/.config/i3status/config.top
 }
 
 bar {
@@ -255,7 +246,6 @@ bar {
 	status_command exec ~/.local/bin/any_position_wrapper.sh
 }
 
-# Load machine specific configuration
 include ~/.config/sway/`hostname`
 
 # Prepare for xdg-desktop-portal-wlr

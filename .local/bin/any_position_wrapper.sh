@@ -49,22 +49,32 @@ function irdate {
 
 function vpn {
   local json="{ \"full_text\": \"mullvad: $(mullvad status | head -n1)\", \"color\": \"#FF78D1\" }"
+  ! command -v mullvad && json="{}"
   json_array=$(update_holder holder__vpn "$json")
 }
 
 function temp {
+  # use sensors -J instead
   local cpu_temp=$(sensors | grep 'CPU Temperature' | awk '{print $3}')
   local json="{ \"full_text\": \"$cpu_temp\", \"color\": \"#FF7800\" }"
   json_array=$(update_holder holder__temp "$json")
 }
 
-i3status > >(read line; echo "$line"; read line ; echo "$line" ; read line ; echo "$line" ; while true
+function layout {
+  local json="{ \"full_text\": \"$(swaymsg -t get_inputs | jq '.[0].xkb_active_layout_name' | tr -d '"')\", \"color\": \"#FF78D1\" }"
+  json_array=$(update_holder holder__layout "$json")
+}
+
+COMM=i3status
+[ -n "$1" ] && COMM="i3status -c $1"
+$COMM > >(read line; echo "$line"; read line ; echo "$line" ; read line ; echo "$line" ; while true
 do
   read line
   json_array="$(echo $line | sed -e 's/^,//')"
   irdate
   vpn
-  temp
+  #temp
+  layout
   echo ",$json_array" 
 done) & PID=$!
 trap "kill -TERM $PID" 0 1 2 15
