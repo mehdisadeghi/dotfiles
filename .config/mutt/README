@@ -1,0 +1,23 @@
+This folder contains my minimal mutt settings for using mutt with multiple
+optional accounts. It is designed with a few key requirements:
+
+- Reusable across different machines
+- Optional account files
+- Optional list settings
+- Optional host settings
+- No modifications to the common git-tracked files on different hosts
+
+To accomplish this without adding further complexity a simple shell script is
+called from the `muttrc` file which checks for optional files, adds them along
+with necessary folder hooks for switching between them to a new `muttrc.dynamic`
+file and returns its path. Subsequently mutt loads this file.
+
+The shell script is very simple. It includes files from `conf.d` directory in a
+sorted order, `muttrc.lists`, and `muttrc.$HOSTNAME` if they exist. It adds one
+folder-hook per files from conf.d if those files have a `folder` variable
+defined.
+
+See `conf.d.example` for an example file.
+
+More information could as usual be obtained by reading man 5 muttrc and the
+Arch Linux wiki at https://wiki.archlinux.org/title/Mutt.

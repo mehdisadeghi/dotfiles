@@ -1,0 +1,22 @@
+# You can copy this file into conf.d folder within mutt's config folder.
+# The `mutt-dynamic-config` script will add files from that folder into a new
+# file called `muttrc.dynamic` and return its path so mutt can source it. It
+# will also add one folder hook per file if the file contains a `folder` var.
+
+# See man 5 muttrc and https://wiki.archlinux.org/title/Mutt for configuration
+# options. Below are some of the essentials and optional ones that I use.
+
+set imap_user=mutt@example.org
+set imap_pass="`pass mail.example.org`"
+# Note: folder should end up being unique in each file for hooking to work
+set folder=imaps://$imap_user@mail.example.org  # or set a Maildir path
+set from=mutt@example.org
+set spoolfile=+INBOX
+#set record=+Sent
+#set postponed=+Drafts
+
+set smtp_url="smtps://$imap_user@mail.example.org"
+set smtp_pass="$imap_pass"
+#set realname="Mutt"
+
+account-hook $folder "set imap_user=$imap_user imap_pass=$imap_pass"

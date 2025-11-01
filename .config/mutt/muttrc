@@ -1,40 +1,18 @@
-# Main config for Maildir (by mbsync)
-set folder = "~/Maildir/main"
-set mbox_type = Maildir
-set spoolfile = +Inbox
-set record = +Sent
-set postponed = +Drafts
-set header_cache = ~/.cache/mutt
+## General options
+set header_cache=~/.cache/mutt
+set mbox_type=Maildir
+set sort=threads
+set sort_aux=reverse-last-date-received
+set date_format="%y/%m/%d %I:%M%p"
+set reply_to="ask-yes"
+set send_charset="utf-8"
 
-# Some nice to have
-set sort = threads
-set sort_aux = reverse-last-date-received
-set date_format = "%y/%m/%d %I:%M%p"
-
-# HTML
-set mailcap_path = "~/.config/mutt/mailcap"
+set mailcap_path   = ~/.config/mutt/mailcap
 auto_view text/html
 alternative_order text/plain text/enriched text/html
 
-# Read imap_pass
-source ~/.config/mutt/secret
+# Create and source dynamic configuration from optional files.
+source `~/.config/mutt/mutt-dynamic-config`
 
-# IMAP
-#set spoolfile	= imaps://mail.mehdix.org/
-set imap_user	= mehdi@mehdix.org
-set folder	= imaps://mail.mehdix.org:587/
-
-# SMTP
-set record	= +Sent
-set from	= mehdi@mehdix.org
-set realname	= "Mehdi Sadeghi"
-set smtp_pass	= $imap_pass
-set smtp_url	= smtp://$imap_user@mehdix.org:587/
-
-# Mailing Lists
-lists sr.ht-discuss
-set reply_to 	= "ask-yes"
-
-# When using neomutt will be loaded if exists (see neomuttrc)
-# Mutt will show an error if the file does not exist
-#source ~/.config/mutt/`hostname`
+# Change 'c' to show current acount's folders instead of the previous one's.
+macro index 'c' '<change-folder>?<change-dir><home>^K=<enter>'
