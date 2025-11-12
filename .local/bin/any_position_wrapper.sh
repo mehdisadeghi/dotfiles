@@ -49,7 +49,7 @@ function irdate {
 
 function vpn {
   local json="{ \"full_text\": \"mullvad: $(mullvad status | head -n1)\", \"color\": \"#FF78D1\" }"
-  ! command -v mullvad && json="{}"
+  ! command -v mullvad >/dev/null 2>&1 && json="{}"
   json_array=$(update_holder holder__vpn "$json")
 }
 
