@@ -22,7 +22,7 @@ export VOLTA_HOME=~/.volta
 
 # The order is deliberate
 PATH=/opt/local/bin:$PATH
-PATH="/opt/local/sbin:$PATH"
+PATH=/opt/local/sbin:$PATH
 PATH=~/.cargo/bin:$PATH
 PATH=$GOPATH/bin:$PATH
 PATH=$VOLTA_HOME/bin:$PATH

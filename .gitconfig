@@ -1,6 +1,7 @@
 # To change history see git-filter-repo and mailmap
 [core]
 	autocrlf = input
+	whitespace = trailing-space
 
 [pull]
 	rebase = true
@@ -19,3 +20,5 @@
 
 [include]
 	path = ~/.gitconfig.local
+[color "diff"]
+	whitespace = red reverse

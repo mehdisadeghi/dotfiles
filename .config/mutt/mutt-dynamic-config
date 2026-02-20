@@ -10,7 +10,7 @@ for conf in $(find "$HOME/.config/mutt/conf.d" -type f 2>/dev/null | sort); do
     f=$(cat $conf | grep 'set from' | awk '{print $2}' | cut -d '=' -f2)
     [ -n "$f" ] && echo "folder-hook \$folder 'source $conf'" >> $OUTFILE
     [ -n "$f" ] && let ++idx
-    echo "macro index,pager <f$idx> '<sync-mailbox><enter-command>source $conf<enter><change-folder>!<enter>'" >> $OUTFILE
+    echo "macro index,pager g$idx '<sync-mailbox><enter-command>source $conf<enter><change-folder>!<enter>'" >> $OUTFILE
 done
 
 [ -f "$HOME/.config/mutt/muttrc.lists" ] &&

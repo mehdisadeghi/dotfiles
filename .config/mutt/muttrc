@@ -14,5 +14,11 @@ alternative_order text/plain text/enriched text/html
 # Create and source dynamic configuration from optional files.
 source `~/.config/mutt/mutt-dynamic-config`
 
+macro index,pager gi "<change-folder>=Inbox<enter>"
+macro index,pager gs "<change-folder>=Sent<enter>"
+macro index,pager ga "<change-folder>=Archive<enter>"
+macro index,pager gb "<change-folder>!<enter>"
+
+
 # Change 'c' to show current acount's folders instead of the previous one's.
 macro index 'c' '<change-folder>?<change-dir><home>^K=<enter>'

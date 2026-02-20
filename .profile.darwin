@@ -1,2 +1,2 @@
-export PATH=/opt/homebrew/bin:$PATH
+export PATH=$PATH:/opt/homebrew/bin
 export HOSTNAME=$(scutil --get ComputerName)
