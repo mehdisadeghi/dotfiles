@@ -18,9 +18,9 @@ else
 fi
 
 # Make a history backup since history is lost sometimes
-BACKUPS=~/Backups/$(date +%Y)/bash_hist/
-[ ! -d $BACKUPS ] && mkdir -p $BACKUPS
-cp ~/.bash_history $BACKUPS/$(date +%Y%m%d) 2>/dev/null
+BACKUPS=~/Backups/$(date +%Y)/bash_hist
+mkdir -p "$BACKUPS"
+cp ~/.bash_history "$BACKUPS/$(date +%Y%m%d)" 2>/dev/null
 
 HISTCONTROL=ignoreboth:erasedups
 # see man strftime

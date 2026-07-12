@@ -21,8 +21,8 @@ zsh)
 esac
 
 HIST_COUNT=$(grep -v '^#' "$HISTFILE" 2>/dev/null | wc -l | awk '{print $1}')
-PROMPT="$USER@$HOSTNAME[$HIST_COUNT]:$( test "$PWD" = $HOME && echo '~' || echo "$PWD")$BRANCH"
+PROMPT="$USER@$HOSTNAME[$HIST_COUNT]:$( test "$PWD" = "$HOME" && echo '~' || echo "$PWD")$BRANCH"
 case $(id -u) in
-0) printf "$PROMPT\\n# " ;;
+0) printf '%s\n# ' "$PROMPT" ;;
 *) printf '%s\n%s ' "$PROMPT" "$SHELL_CHAR" ;;
 esac

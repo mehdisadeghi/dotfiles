@@ -1,4 +1,5 @@
-. /etc/profile
+# bash and sh login shells read /etc/profile natively; only zsh skips it
+[ -n "$ZSH_VERSION" ] && . /etc/profile
 # Warn if .bash_profile exists (since it will prevent loading .profile)
 [ -n "$BASH_VERSION" -a -f ~/.bash_profile ] && echo WARN: .bash_profile exists
 
