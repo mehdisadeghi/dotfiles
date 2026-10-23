@@ -2,3 +2,6 @@ _completion_loader () {
 	. "/opt/homebrew/share/bash-completion/completions/$1" >/dev/null 2>&1 && return 124
 	. "/opt/local/share/bash-completion/completions/$1" >/dev/null 2>&1 && return 124
 }
+command -v brew >/dev/null && export PATH="$(brew --prefix libpq)/bin:$PATH"
+# eval, not source <(...): bash 3.2 cannot source process substitutions
+command -v op >/dev/null && eval "$(op completion bash)"

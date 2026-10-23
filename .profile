@@ -48,7 +48,7 @@ export _JAVA_AWT_WM_NONREPARENTING=1
 [ -f ~/.cargo/env ] && . ~/.cargo/env
 [ -f ~/.nix-profile/etc/profile.d/nix.sh ] && . ~/.nix-profile/etc/profile.d/nix.sh
 
-[ -f ~/.profile.$ARCH ] && . ~/.profile.$ARCH
-[ -f ~/.profile.$PLATFORM ] && . ~/.profile.$PLATFORM
-[ -f ~/.profile.$HOSTNAME ] && . ~/.profile.$HOSTNAME
+[ -f ~/.profile."$ARCH" ] && . ~/.profile."$ARCH"
+[ -f ~/.profile."$PLATFORM" ] && . ~/.profile."$PLATFORM"
+[ -f ~/.profile."$HOSTNAME" ] && . ~/.profile."$HOSTNAME"
 [ -n "$BASH_VERSION" ] && . ~/.bashrc

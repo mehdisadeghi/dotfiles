@@ -20,7 +20,7 @@ fi
 # Make a history backup since history is lost sometimes
 BACKUPS=~/Backups/$(date +%Y)/bash_hist
 mkdir -p "$BACKUPS"
-cp ~/.bash_history "$BACKUPS/$(date +%Y%m%d)" 2>/dev/null
+[ -s ~/.bash_history ] && cp ~/.bash_history "$BACKUPS/$(date +%Y%m%d)" 2>/dev/null
 
 HISTCONTROL=ignoreboth:erasedups
 # see man strftime
@@ -33,9 +33,17 @@ prompt_marker() {
 }
 
 # Uncomment this line and remove `histappend' to enable shared history.
-PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND$'\n'}history -a; history -c; history -r;prompt_marker"
+# bash < 4 stops appending with `history -a` after `history -c`; fall back to -n
+if [ "${BASH_VERSINFO[0]}" -ge 4 ]; then
+    _hist_sync='history -a; history -c; history -r'
+else
+    shopt -s histappend
+    _hist_sync='history -a; history -n'
+fi
+PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND$'\n'}$_hist_sync;prompt_marker"
 # Enable recursive search including hidden subs
-shopt -s globstar dotglob
+shopt -s dotglob
+shopt -s globstar 2>/dev/null # bash >= 4.0
 
 _completion_loader () {
 	. "/usr/share/bash-completion/completions/$1" >/dev/null 2>&1 && return 124
@@ -44,9 +52,10 @@ _completion_loader () {
 [ -f ~/.fzf.bash ] && . ~/.fzf.bash
 [ -f ~/.config/broot/launcher/bash/br ] && . ~/.config/broot/launcher/bash/br
 
-[ -f ~/.bashrc.$ARCH ] && . ~/.bashrc.$ARCH
-[ -f ~/.bashrc.$PLATFORM ] && . ~/.bashrc.$PLATFORM
-[ -f ~/.bashrc.$HOSTNAME ] && . ~/.bashrc.$HOSTNAME
+[ -f ~/.bashrc."$ARCH" ] && . ~/.bashrc."$ARCH"
+[ -f ~/.bashrc."$PLATFORM" ] && . ~/.bashrc."$PLATFORM"
+[ -f ~/.bashrc."$HOSTNAME" ] && . ~/.bashrc."$HOSTNAME"
 
 # Loading comes at the end to allow the definitions to be overriden
-complete -D -F _completion_loader -o bashdefault -o default
+# complete -D needs bash >= 4.1 (macOS ships 3.2)
+[ "${BASH_VERSINFO[0]}${BASH_VERSINFO[1]}" -ge 41 ] && complete -D -F _completion_loader -o bashdefault -o default

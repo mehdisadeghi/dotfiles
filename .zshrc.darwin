@@ -2,3 +2,5 @@
 
 fpath=(/opt/homebrew/share/zsh/site-functions $fpath)
 fpath=(/opt/local/share/zsh/site-functions $fpath)
+export PATH="$(brew --prefix libpq)/bin:$PATH"
+fpath=(~/.docker/completions $fpath)

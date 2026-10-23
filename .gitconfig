@@ -15,9 +15,6 @@
 [push]
 	autoSetupRemote = true
 
-[sendemail]
-	sendmailCmd = mutt -H -
-
 [include]
 	path = ~/.gitconfig.local
 [color "diff"]

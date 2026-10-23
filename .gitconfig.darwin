@@ -1,0 +1,5 @@
+# Included via GIT_CONFIG_* in ~/.profile.darwin
+[credential]
+	# Empty value resets the helper list (drops plaintext `store`)
+	helper =
+	helper = osxkeychain

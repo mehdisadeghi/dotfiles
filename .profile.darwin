@@ -1,2 +1,5 @@
 export PATH=$PATH:/opt/homebrew/bin
 export HOSTNAME=$(scutil --get ComputerName)
+export PATH="$PATH:$HOME/.docker/bin"
+# Layer ~/.gitconfig.darwin on top of the shared ~/.gitconfig
+export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=include.path GIT_CONFIG_VALUE_0="$HOME/.gitconfig.darwin"
