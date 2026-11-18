@@ -2,10 +2,14 @@
 # Read the INVOCATION section of the bash manual to understand
 # how bash loads this file specially when run over ssh.
 # Uncomment to ignore the rest over ssh
-#case $- in
-#    *i*) ;;
-#      *) return;;
-#esac
+case $- in
+    *i*) ;;
+      *) return;;
+esac
+
+if [ -r /etc/bashrc ]; then
+  . /etc/bashrc
+fi
 
 [ -f "$ENV" ] && . "$ENV"
 COL=$(($(echo bash$HOSTNAME | fold -w 1 | sum | awk '{print $1}') % 7 + 1))
@@ -45,9 +49,14 @@ PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND$'\n'}$_hist_sync;prompt_marker
 shopt -s dotglob
 shopt -s globstar 2>/dev/null # bash >= 4.0
 
-_completion_loader () {
-	. "/usr/share/bash-completion/completions/$1" >/dev/null 2>&1 && return 124
-}
+# Only define fallback completion loader if the OS (like NixOS) hasn't already loaded one
+if ! type _completion_loader >/dev/null 2>&1; then
+  _completion_loader () {
+    . "/usr/share/bash-completion/completions/$1" >/dev/null 2>&1 && return 124
+  }
+  complete -D -F _completion_loader -o bashdefault -o default
+fi
+
 
 [ -f ~/.fzf.bash ] && . ~/.fzf.bash
 [ -f ~/.config/broot/launcher/bash/br ] && . ~/.config/broot/launcher/bash/br

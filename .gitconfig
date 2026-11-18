@@ -19,3 +19,6 @@
 	path = ~/.gitconfig.local
 [color "diff"]
 	whitespace = red reverse
+[user]
+	email = mehdi@mehdix.org
+	name = Mehdi Sadeghi

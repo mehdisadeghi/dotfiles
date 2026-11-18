@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 OUTFILE=$HOME/.config/mutt/muttrc.dynamic
 TPLFILE=$HOME/.config/mutt/muttrc.template
