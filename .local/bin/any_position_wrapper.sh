@@ -70,7 +70,8 @@ COMM=i3status
 $COMM > >(read line; echo "$line"; read line ; echo "$line" ; read line ; echo "$line" ; while true
 do
   read line
-  json_array="$(echo $line | sed -e 's/^,//')"
+  # Keep quoting: unquoted expansion would word-split and glob the JSON
+  json_array="$(printf '%s\n' "$line" | sed -e 's/^,//')"
   irdate
   vpn
   #temp
