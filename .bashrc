@@ -11,12 +11,17 @@ if [ -r /etc/bashrc ]; then
   . /etc/bashrc
 fi
 
+# Non-login shells (spawned by apps, editors, agent harnesses, ...) never read
+# ~/.profile; pull it in. _BASHRC marks that .bashrc is the caller, so .profile's
+# trailing ". ~/.bashrc" is skipped and nothing runs twice.
+[ -z "$ENV" ] && { export ENV=~/.env; _BASHRC=1; . ~/.profile; unset _BASHRC; }
+
 [ -f "$ENV" ] && . "$ENV"
 COL=$(($(echo bash$HOSTNAME | fold -w 1 | sum | awk '{print $1}') % 7 + 1))
 # Must be single-quoted, otherwise won't be evaluated per-prompt
 tput=$(which tput)
 if [ -n "$tput" ]; then
-    PS1='\[$(tput setaf ${COL:-2})\]$(prompt bash ~/.bash_history)\[$(tput sgr0)\]'
+    PS1='\[$(tput setaf ${COL:-2})\]$(~/.local/bin/prompt bash ~/.bash_history)\[$(tput sgr0)\]'
 else
     PS1='$(prompt bash ~/.bash_history)'
 fi
