@@ -3,7 +3,7 @@ Description=Mailbox synchronization service
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/mbsync -ac ${HOME}/.config/isync/mbsyncrc
+ExecStart=/usr/bin/env mbsync -ac %h/.config/isync/mbsyncrc
 
 [Install]
 WantedBy=default.target

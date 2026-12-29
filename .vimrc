@@ -1,4 +1,14 @@
-set rtp+=/usr/bin/fzf
+" fzf's bundled vim plugin: try distro locations and the nix store path
+" (resolve() follows the ~/.nix-profile / run/current-system symlinks)
+for s:dir in ['/usr/share/vim/vimfiles', '/usr/share/vim-plugins/fzf', '/usr/share/doc/fzf/examples']
+	if isdirectory(s:dir) | let &runtimepath .= ',' . s:dir | endif
+endfor
+let s:fzf = resolve(exepath('fzf'))
+if !empty(s:fzf)
+	let s:dir = fnamemodify(s:fzf, ':h:h') . '/share/vim-plugins/fzf'
+	if isdirectory(s:dir) | let &runtimepath .= ',' . s:dir | endif
+endif
+unlet! s:dir s:fzf
 syntax on
 
 " Pane navigation

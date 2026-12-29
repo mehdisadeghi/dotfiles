@@ -51,4 +51,4 @@ export _JAVA_AWT_WM_NONREPARENTING=1
 [ -f ~/.profile."$ARCH" ] && . ~/.profile."$ARCH"
 [ -f ~/.profile."$PLATFORM" ] && . ~/.profile."$PLATFORM"
 [ -f ~/.profile."$HOSTNAME" ] && . ~/.profile."$HOSTNAME"
-[ -n "$BASH_VERSION" ] && . ~/.bashrc
+[ -n "$BASH_VERSION" ] && [ -z "${_BASHRC:-}" ] && . ~/.bashrc

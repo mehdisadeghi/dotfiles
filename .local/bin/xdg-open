@@ -10,6 +10,24 @@ case "${1%%:*}" in
 		exec amfora "$1"
 		;;
 	*)
-		exec /usr/bin/xdg-open "$@"
+		# Delegate to the system xdg-open, skipping this wrapper itself
+		# (PATH alone would find us again). Works on NixOS too, where
+		# /usr/bin/xdg-open does not exist. No external commands used,
+		# so a minimal PATH cannot break the lookup.
+		selfdir=${0%/*}; [ "$selfdir" = "$0" ] && selfdir=.
+		oldIFS=$IFS; IFS=:
+		for dir in $PATH; do
+			IFS=$oldIFS
+			[ -n "$dir" ] || dir=.
+			# -ef compares device+inode; fall back to path comparison
+			if [ "$0" -ef "$dir/xdg-open" ] 2>/dev/null; then continue; fi
+			[ "$dir" = "$selfdir" ] && continue
+			[ -x "$dir/xdg-open" ] && exec "$dir/xdg-open" "$@"
+			dir=
+			IFS=:
+		done
+		IFS=$oldIFS
+		echo "xdg-open: no system xdg-open found in PATH" >&2
+		exit 1
 		;;
 esac
